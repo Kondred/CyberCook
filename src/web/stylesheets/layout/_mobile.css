@@ -101,6 +101,11 @@ body.mobile-layout.ios-standalone {
     display: none;
 }
 
+/* The About ribbon covers the modal title on a narrow screen; the modal links to GitHub anyway */
+.mobile-layout .fork-ribbon {
+    display: none;
+}
+
 /* Touch has no hover: a tap would leave the tooltip stuck on screen.
    The buttons keep their aria-labels. */
 .mobile-layout .tooltip {

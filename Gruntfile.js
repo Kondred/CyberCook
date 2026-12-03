@@ -349,7 +349,7 @@ module.exports = function (grunt) {
                     process: function (content, srcpath) {
                         if (srcpath.indexOf("index.html") >= 0) {
                             // Replace download link with version number
-                            content = content.replace(/<a [^>]+>Download CyberChef.+?<\/a>/,
+                            content = content.replace(/<a [^>]+>Download CyberCook.+?<\/a>/,
                                 `<span>Version ${pkg.version}</span>`);
 
                             return grunt.template.process(content, srcpath);

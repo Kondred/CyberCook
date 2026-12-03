@@ -104,7 +104,7 @@ module.exports = {
                     from: "manifest.webmanifest"
                 }, {
                     context: "src/web/static/images/",
-                    from: "cyberchef-{256x256,512x512}.png",
+                    from: "cybercook-icon-{256x256,512x512}.png",
                     to: "images/"
                 }
             ]

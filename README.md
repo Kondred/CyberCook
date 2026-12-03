@@ -1,3 +1,16 @@
+# CyberCook
+
+**CyberCook** is an unofficial, mobile-friendly fork of [CyberChef](https://github.com/gchq/CyberChef) by GCHQ, and is not endorsed by GCHQ. Try it at **https://kondred.github.io/CyberCook/**.
+
+What it adds on top of CyberChef:
+
+- a single-pane layout for phones, with a tab bar for Operations, Recipe, Input and Output
+- installation as an app (PWA) that works offline once loaded
+
+Everything else, and the rest of this README, is CyberChef. CyberCook keeps CyberChef's licence (Apache 2.0, Crown Copyright) and tracks its `master` branch.
+
+---
+
 # CyberChef
 
 [![](https://github.com/gchq/CyberChef/workflows/Master%20Build,%20Test%20&%20Deploy/badge.svg)](https://github.com/gchq/CyberChef/actions?query=workflow%3A%22Master+Build%2C+Test+%26+Deploy%22)
