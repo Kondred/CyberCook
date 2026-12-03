@@ -1,0 +1,70 @@
+name: "Branch Preview"
+
+# Publishes every branch but master to https://<owner>.github.io/<repo>/preview/<branch>/
+# so it can be tried on a phone, installed as an app included, before it is merged.
+# The master deploy (master.yml) replaces the whole gh-pages branch and so clears
+# every preview: push again or re-run this workflow to bring one back.
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore:
+      - master
+      - gh-pages
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages-preview
+
+jobs:
+  preview:
+    if: github.repository != 'gchq/CyberChef'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set node version
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Install
+        run: npm ci
+
+      - name: Production Build
+        env:
+          NODE_OPTIONS: --max_old_space_size=4096
+          MSG: "Preview of ${{ github.ref_name }}"
+        run: npx grunt prod --msg="$MSG"
+
+      - name: Publish preview
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          SLUG="${BRANCH//[^A-Za-z0-9._-]/-}"
+          URL="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/preview/$SLUG/"
+
+          # Name the installable app after the branch so it can't be mistaken for the real one
+          node -e '
+            const fs = require("fs"), file = "build/prod/manifest.webmanifest";
+            const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
+            manifest.name = `${manifest.name} preview: ${process.env.BRANCH}`;
+            manifest.short_name = process.env.BRANCH.slice(0, 12);
+            fs.writeFileSync(file, JSON.stringify(manifest, null, 4));'
+
+          git fetch --depth 1 origin gh-pages
+          git worktree add pages FETCH_HEAD
+          rm -rf "pages/preview/$SLUG"
+          mkdir -p "pages/preview/$SLUG"
+          # Pages compresses on the fly, and the offline zip is only a desktop download
+          rsync -a --exclude '*.gz' --exclude '*.br' --exclude '*.zip' --exclude 'BundleAnalyzerReport.html' \
+            build/prod/ "pages/preview/$SLUG/"
+
+          cd pages
+          git add -A "preview/$SLUG"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Preview $BRANCH at $GITHUB_SHA"
+          git push origin HEAD:gh-pages
+          echo "Preview: $URL" >> "$GITHUB_STEP_SUMMARY"
