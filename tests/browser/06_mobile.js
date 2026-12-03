@@ -60,6 +60,23 @@ module.exports = {
         browser.expect.element("#mobile-recipe-count").to.not.be.visible;
     },
 
+    "Tab moves through the tab bar": browser => {
+        // Opening About / Support binds its arrow-key handler to [role=tab], which
+        // used to catch these buttons too and swallow every key, Tab included
+        browser
+            .click("#support")
+            .waitForElementVisible("#support-modal", 2000)
+            .click("#support-modal .modal-footer > :first-child")
+            .waitForElementNotVisible("#support-modal", 2000);
+
+        browser.sendKeys("#mobile-nav [data-pane=operations]", browser.Keys.TAB);
+        browser.execute(function () {
+            return document.activeElement.dataset.pane;
+        }, [], function ({value}) {
+            browser.assert.equal(value, "recipe", "focus moved on to the Recipe tab");
+        });
+    },
+
     "Wide screens get the columns back": browser => {
         browser
             .resizeWindow(1280, 800)

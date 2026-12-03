@@ -406,7 +406,8 @@ class ControlsWaiter {
             faqsAElement[i].addEventListener("keydown", this.navigateFAQList, false);
         }
 
-        const tabs = document.querySelectorAll('[role="tab"]');
+        // Only the modals' tab lists: the mobile tab bar has its own (plain button) keyboard handling
+        const tabs = document.querySelectorAll('.modal [role="tab"]');
 
         for (let i = 0; i < tabs.length; i++) {
             tabs[i].addEventListener("keydown", this.changeTabs, false);
