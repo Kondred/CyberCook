@@ -357,6 +357,18 @@
             </nav>
         </div>
 
+        <dialog id="qr-scanner" aria-label="Scan a QR code">
+            <div class="qr-view">
+                <video id="qr-video" playsinline muted></video>
+                <div class="qr-frame" aria-hidden="true"></div>
+            </div>
+            <p id="qr-status" role="status">Point the camera at a QR code</p>
+            <div class="qr-actions">
+                <button type="button" class="btn btn-outline-light" id="qr-photo">Photo</button>
+                <button type="button" class="btn btn-outline-light" id="qr-cancel">Cancel</button>
+            </div>
+        </dialog>
+
         <div class="modal fade" id="save-modal" tabindex="-1" role="dialog">
             <div class="modal-dialog modal-lg" role="document">
                 <div class="modal-content" data-help-proxy="#save">

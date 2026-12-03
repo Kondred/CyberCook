@@ -3,7 +3,7 @@
  * @license Apache-2.0
  */
 
-import { readQRCode } from "../utils/qrScan.mjs";
+import { readQRCode, startQRScanner } from "../utils/qrScan.mjs";
 
 // Below this width the desktop columns no longer fit: their minimum widths are
 // 240 + 310 + 450px plus two 4px gutters (see App.initialiseSplitter).
@@ -71,9 +71,12 @@ class MobileWaiter {
             });
         });
 
-        // Input from a QR code: the phone's photo picker offers the camera as well as saved images
-        const qrFile = document.getElementById("qr-file");
-        document.getElementById("btn-scan-qr").addEventListener("click", () => qrFile.click());
+        // Input from a QR code: scanned live with the camera, or read from a photo or screenshot
+        const qrFile = document.getElementById("qr-file"),
+            qrScanner = document.getElementById("qr-scanner");
+        document.getElementById("btn-scan-qr").addEventListener("click", this.openQRScanner.bind(this));
+        document.getElementById("qr-photo").addEventListener("click", () => qrFile.click());
+        document.getElementById("qr-cancel").addEventListener("click", () => qrScanner.close());
         qrFile.addEventListener("change", this.qrFileChange.bind(this));
 
         window.addEventListener("statechange", this.updateRecipeCount.bind(this));
@@ -139,8 +142,48 @@ class MobileWaiter {
 
 
     /**
+     * Opens the QR scanner and starts the camera. Closing the scanner, by finding a
+     * code, Cancel or Escape, releases the camera.
+     */
+    async openQRScanner() {
+        const dialog = document.getElementById("qr-scanner"),
+            status = document.getElementById("qr-status");
+
+        status.textContent = "Point the camera at a QR code";
+        dialog.showModal();
+
+        let stop;
+        try {
+            stop = await startQRScanner(document.getElementById("qr-video"), text => {
+                navigator.vibrate?.(30);
+                this.useQRText(text);
+            });
+        } catch (err) {
+            // No camera, permission refused, or not a secure context: the Photo button still works
+            status.textContent = "The camera isn't available. Use Photo to pick a picture of the code.";
+            return;
+        }
+
+        // Closed while the camera was starting
+        if (!dialog.open) return stop();
+        dialog.addEventListener("close", stop, { once: true });
+    }
+
+
+    /**
+     * Puts the text of a scanned QR code in the active Input tab and shows it.
+     *
+     * @param {string} text
+     */
+    useQRText(text) {
+        document.getElementById("qr-scanner").close();
+        this.app.setInput(text);
+        this.show("input");
+    }
+
+
+    /**
      * Handler for a photo picked to read a QR code from.
-     * Puts the code's text in the active Input tab.
      *
      * @param {Event} e
      */
@@ -148,11 +191,15 @@ class MobileWaiter {
         const file = e.target.files[0];
         if (!file) return;
 
+        // The scanner sits above the page, so speak in it rather than in a snackbar underneath
+        const dialog = document.getElementById("qr-scanner"),
+            tell = msg => dialog.open ? document.getElementById("qr-status").textContent = msg : this.app.alert(msg, 4000);
+
         let text;
         try {
             text = await readQRCode(file);
         } catch (err) {
-            this.app.alert("Couldn't open that image.", 4000);
+            tell("Couldn't open that image.");
             return;
         } finally {
             // Lets the same photo be picked again
@@ -160,11 +207,10 @@ class MobileWaiter {
         }
 
         if (text === null) {
-            this.app.alert("No QR code found. Try a closer, sharper photo.", 4000);
+            tell("No QR code found. Try a closer, sharper photo.");
             return;
         }
-        this.app.setInput(text);
-        this.show("input");
+        this.useQRText(text);
     }
 
 }

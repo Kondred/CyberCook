@@ -127,6 +127,50 @@ module.exports = {
         browser.expect.element("#input-text .cm-content").text.to.equal("CyberCook QR test");
     },
 
+    "The camera scanner reads a QR code into the input": browser => {
+        const qrDataUrl = "data:image/png;base64," + qr.imageSync("Scanned live", {type: "png"}).toString("base64");
+        // A fake back camera: a canvas showing the code, streamed like a video
+        browser.execute(function (src) {
+            const img = new Image(), canvas = document.createElement("canvas");
+            img.src = src;
+            canvas.width = canvas.height = 400;
+            const ctx = canvas.getContext("2d");
+            setInterval(function () {
+                ctx.fillStyle = "#fff";
+                ctx.fillRect(0, 0, 400, 400);
+                if (img.complete) ctx.drawImage(img, 50, 50, 300, 300);
+            }, 50);
+            window.fakeCamera = canvas.captureStream(10);
+            navigator.mediaDevices.getUserMedia = async () => window.fakeCamera;
+        }, [qrDataUrl]);
+
+        browser
+            .click("#mobile-nav [data-pane=input]")
+            .click("#btn-scan-qr");
+
+        browser.expect.element("#input-text .cm-content").text.to.equal("Scanned live").before(10000);
+        browser.expect.element("#qr-scanner").to.not.be.visible;
+        browser.execute(function () {
+            return window.fakeCamera.getTracks().every(track => track.readyState === "ended");
+        }, [], function ({value}) {
+            browser.assert.ok(value, "camera released");
+        });
+    },
+
+    "Without a camera, the scanner offers a photo instead": browser => {
+        browser.execute(function () {
+            navigator.mediaDevices.getUserMedia = async () => {
+                throw new DOMException("Permission denied", "NotAllowedError");
+            };
+        });
+        browser.click("#btn-scan-qr");
+        browser.expect.element("#qr-status").text.to.contain("camera isn't available").before(5000);
+
+        pickQRPhoto(browser, qrImage("From a photo"));
+        browser.expect.element("#input-text .cm-content").text.to.equal("From a photo").before(5000);
+        browser.expect.element("#qr-scanner").to.not.be.visible;
+    },
+
     "Wide screens get the columns back": browser => {
         browser
             .resizeWindow(1280, 800)
