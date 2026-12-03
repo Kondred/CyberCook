@@ -152,7 +152,7 @@
         <div tabindex="0" id="content-wrapper">
             <div id="banner" class="row">
                 <div class="col" style="text-align: left; padding-left: 10px;">
-                    <a href="#" data-toggle="modal" data-target="#download-modal" data-help-title="Downloading CyberChef" data-help="<p>CyberChef can be downloaded to run locally or hosted within your own network. It has no server-side component so all that is required is that the ZIP file is uncompressed and the files are accessible.</p><p>As a user, it is worth noting that unofficial versions of CyberChef could have been modified to introduce Input and/or Recipe exfiltration. We recommend always using the official, open source, up-to-date version of CyberChef hosted at <a href='https://gchq.github.io/CyberChef'>https://gchq.github.io/CyberChef</a> if accessible.</p><p>The Network tab in your browser's Developer console (F12) can be used to inspect the network requests made by a website. This can confirm that no data is uploaded when a CyberChef recipe is baked.</p>">Download CyberCook <i class="material-icons">file_download</i></a>
+                    <a href="#" data-toggle="modal" data-target="#download-modal" data-help-title="Downloading CyberCook" data-help="<p>CyberCook can be downloaded to run locally or hosted within your own network. It has no server-side component so all that is required is that the ZIP file is uncompressed and the files are accessible.</p><p>As a user, it is worth noting that copies hosted elsewhere could have been modified to introduce Input and/or Recipe exfiltration. We recommend always using the open source, up-to-date version of CyberCook hosted at <a href='https://kondred.github.io/CyberCook/'>https://kondred.github.io/CyberCook</a> if accessible.</p><p>The Network tab in your browser's Developer console (F12) can be used to inspect the network requests made by a website. This can confirm that no data is uploaded when a CyberCook recipe is baked.</p>">Download CyberCook <i class="material-icons">file_download</i></a>
                 </div>
                 <div class="col-md-6" id="notice-wrapper">
                     <span id="notice">
@@ -581,14 +581,13 @@
                         <h5 class="modal-title">CyberCook - The Cyber Swiss Army Knife</h5>
                     </div>
                     <div class="modal-body">
-                        <img aria-hidden="true" class="about-img-left" src="<%- require('../static/images/cybercook-128x128.png') %>" alt="CyberCook Logo"/>
+                        <img aria-hidden="true" class="about-img-left" src="<%- require('../static/images/cybercook-256x256.png') %>" width="128" height="128" alt="CyberCook Logo"/>
                         <p class="subtext">
                             Version <%= htmlWebpackPlugin.options.version %><br>
                             Compile time: <%= htmlWebpackPlugin.options.compileTime %>
                         </p>
-                        <p>CyberCook is an unofficial, mobile-friendly fork of <a href="https://github.com/gchq/CyberChef">CyberChef</a>, which is made by GCHQ. It is not endorsed by GCHQ.</p>
-                        <p>&copy; Crown Copyright 2016-<%= htmlWebpackPlugin.options.compileYear %>.</p>
-                        <p>Released under the Apache Licence, Version 2.0.</p>
+                        <p>CyberCook is an unofficial, mobile-friendly fork of <a href="https://github.com/gchq/CyberChef">CyberChef</a>, the Cyber Swiss Army Knife made by GCHQ. It is not endorsed by GCHQ.</p>
+                        <p>CyberChef &copy; Crown Copyright 2016-<%= htmlWebpackPlugin.options.compileYear %>, released under the Apache Licence, Version 2.0. CyberCook's changes are released under the same licence.</p>
                         <p><a href="https://github.com/Kondred/CyberCook">CyberCook on GitHub</a></p>
 
                         <ul class="nav nav-tabs" role="tablist">
@@ -695,7 +694,7 @@
 
 
                                 <h5><strong>Aim</strong></h5>
-                                <p>It is hoped that by releasing CyberChef through <a href="https://github.com/gchq/CyberChef">GitHub</a>, contributions can be added which can be rolled out into future versions of the tool.</p><br>
+                                <p>It is hoped that by releasing CyberCook through <a href="https://github.com/Kondred/CyberCook">GitHub</a>, contributions can be added which can be rolled out into future versions of the tool.</p><br>
 
 
                                 <br>
@@ -710,9 +709,6 @@
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
-                    <a href="https://github.com/Kondred/CyberCook" class="fork-ribbon">
-                        <img aria-hidden="true" style="position: absolute; top: 0; right: 0; border: 0;" src="<%- require('../static/images/fork_me.png') %>" alt="Fork me on GitHub">
-                    </a>
                 </div>
             </div>
         </div>
@@ -865,13 +861,13 @@
                     </div>
                     <div class="modal-body">
                         <p>
-                            CyberChef runs entirely within your browser with no server-side component, meaning that your Input data and Recipe configuration are not sent anywhere, whether you use the live, official version of CyberChef or a downloaded, standalone version (assuming it is unmodified).
+                            CyberCook runs entirely within your browser with no server-side component, meaning that your Input data and Recipe configuration are not sent anywhere, whether you use the live version of CyberCook or a downloaded, standalone version (assuming it is unmodified).
                         </p>
                         <p>
                             There are three operations that make calls to external services, those being the 'Show on map' operation which downloads map tiles from wikimedia.org, the 'DNS over HTTPS' operation which resolves DNS requests using either Google or Cloudflare services, and the 'HTTP request' operation that calls out to the configured URL you enter. You can confirm what network requests are made using your browser's developer console (F12) and viewing the Network tab.
                         </p>
                         <p>
-                            If you would like to download your own standalone copy of CyberChef to run in a segregated network or where there is limited or no Internet connectivity, you can get a ZIP file containing the whole web app below. This can be run locally or hosted on a web server with no configuration required.
+                            If you would like to download your own standalone copy of CyberCook to run in a segregated network or where there is limited or no Internet connectivity, you can get a ZIP file containing the whole web app below. This can be run locally or hosted on a web server with no configuration required.
                         </p>
                         <p>
                             Be aware that the standalone version will never update itself, meaning it will not receive bug fixes or new features until you re-download newer versions manually.
@@ -880,7 +876,7 @@
                         <h6>CyberCook, based on CyberChef <%= htmlWebpackPlugin.options.version %></h6>
                         <ul>
                             <li>Build time: <%= htmlWebpackPlugin.options.compileTime %></li>
-                            <li>The changelog for this version can be viewed <a href="https://github.com/gchq/CyberChef/blob/v<%= htmlWebpackPlugin.options.latestReleaseVersion %>/CHANGELOG.md">here</a></li>
+                            <li>The changes in this version can be viewed <a href="https://github.com/Kondred/CyberCook/commits/master">here</a></li>
                             <li>&copy; Crown Copyright 2016-<%= htmlWebpackPlugin.options.compileYear %></li>
                             <li>Released under the Apache Licence, Version 2.0</li>
                             <li>SHA256 hash: DOWNLOAD_HASH_PLACEHOLDER</li>

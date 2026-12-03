@@ -9,9 +9,10 @@ The following image files in this directory are taken from open sources:
 | file-32x32.png        | Free for commercial use                   | https://www.iconfinder.com/icons/66768/file_info_icon                         |
 | file-128x128.png      | Free for commercial use                   | https://www.iconfinder.com/icons/66768/file_info_icon                         |
 
-The CyberCook logo is a recoloured variation of the CyberChef logo (`logo/cyberchef.svg`, Crown Copyright, Apache Licence 2.0):
+The CyberCook logo is a variation of the CyberChef logo (`logo/cyberchef.svg`, Crown Copyright, Apache Licence 2.0): a dark grey hat and an all-robot face with red eyes.
 
-| File                                            | Made from                                        |
-| ----------------------------------------------- | ------------------------------------------------ |
-| logo/cybercook.svg, cybercook-128x128.png       | `logo/cyberchef.svg`, recoloured                 |
-| logo/cybercook_icon.svg, cybercook-icon-*.png, cybercook.ico | `logo/cybercook.svg` on a solid tile |
+| File                                                          | Made from                              |
+| ------------------------------------------------------------- | -------------------------------------- |
+| logo/cybercook.svg, cybercook-256x256.png                     | `logo/cyberchef.svg`                   |
+| logo/cybercook_icon.svg, cybercook-icon-256x256.png, -512x512 | `logo/cybercook.svg` on a black tile   |
+| logo/cybercook_spatula.svg, cybercook.ico                     | Drawn for CyberCook                    |
