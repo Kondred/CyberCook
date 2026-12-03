@@ -16,3 +16,5 @@ The CyberCook logo is a variation of the CyberChef logo (`logo/cyberchef.svg`, C
 | logo/cybercook.svg, cybercook-256x256.png                     | `logo/cyberchef.svg`                   |
 | logo/cybercook_icon.svg, cybercook-icon-256x256.png, -512x512 | `logo/cybercook.svg` on a black tile   |
 | logo/cybercook_spatula.svg, cybercook.ico                     | Drawn for CyberCook                    |
+| logo/cybercook_banner.svg, cybercook_banner_1500.png          | `logo/cybercook.svg` and the name in Consolas Bold, laid out like CyberChef's banner |
+| logo/cybercook_banner_dark_1500.png                           | The banner with the name in #c9d1d9 and #ff5c57, for dark backgrounds |

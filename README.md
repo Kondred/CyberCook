@@ -1,4 +1,9 @@
-# CyberCook
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="src/web/static/images/logo/cybercook_banner_dark_1500.png">
+    <img alt="CyberCook" src="src/web/static/images/logo/cybercook_banner_1500.png" width="600">
+  </picture>
+</h1>
 
 **CyberCook** is an unofficial, mobile-friendly fork of [CyberChef](https://github.com/gchq/CyberChef) by GCHQ, and is not endorsed by GCHQ. Try it at **https://kondred.github.io/CyberCook/**.
 
