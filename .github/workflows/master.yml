@@ -47,9 +47,6 @@ jobs:
         if: success()
         run: npx grunt prod --msg=""
 
-      - name: Generate sitemap
-        run: npx grunt exec:sitemap
-
       - name: Setup Chrome
         id: setup-chrome
         if: success()
@@ -61,10 +58,8 @@ jobs:
           sudo apt-get install xvfb
           xvfb-run --server-args="-screen 0 1200x800x24" npx grunt testui
 
-      - name: Prepare for GitHub Pages
-        if: success() && matrix.node-version == 24
-        run: npx grunt copy:ghPages
-
+      # No sitemap or copy:ghPages here: they add gchq.github.io URLs,
+      # structured data and GCHQ's Google Analytics tag to the page
       - name: Deploy to GitHub Pages
         if: success() && github.ref == 'refs/heads/master' && matrix.node-version == 24
         uses: crazy-max/ghaction-github-pages@1d6ee9b181a81033a16bd707a1401afa978daab4 # v5.0.0
