@@ -12,6 +12,8 @@ permissions:
 
 jobs:
   check_date:
+    # Upstream's own upkeep and releases: never run in forks
+    if: github.repository == 'gchq/CyberChef'
     runs-on: ubuntu-latest
     outputs:
       should_run: ${{ steps.check.outputs.should_run }}

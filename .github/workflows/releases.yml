@@ -17,6 +17,8 @@ env:
 
 jobs:
   main:
+    # Upstream's own upkeep and releases: never run in forks
+    if: github.repository == 'gchq/CyberChef'
     permissions:
       packages: write
       contents: write
