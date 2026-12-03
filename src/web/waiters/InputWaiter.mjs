@@ -1689,7 +1689,8 @@ class InputWaiter {
      */
     handlePostMessage(e) {
         log.debug(e);
-        if ("data" in e && "id" in e.data && "value" in e.data) {
+        // Other senders (e.g. webpack's HMR client) post plain strings, where `in` would throw
+        if (e.data !== null && typeof e.data === "object" && "id" in e.data && "value" in e.data) {
             if (e.data.id === "setInput") {
                 this.setInput(e.data.value);
             }

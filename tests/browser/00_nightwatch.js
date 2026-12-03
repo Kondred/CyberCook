@@ -376,6 +376,19 @@ module.exports = {
             .waitForElementNotVisible("#snackbar-container");
     },
 
+    "postMessage ignores non-object data": browser => {
+        // Plain strings (e.g. from webpack's HMR client) used to throw in the handler
+        browser.getLog("browser", () => {}); // clear earlier entries
+        browser.execute(function () {
+            window.postMessage("not an object", "*");
+            window.postMessage({id: "setInput", value: "posted input"}, "*");
+        });
+        browser.expect.element("#input-text .cm-content").text.to.equal("posted input").before(2000);
+        browser.getLog("browser", logs => {
+            browser.assert.ok(!logs.some(l => l.message.includes("Cannot use 'in' operator")), "no TypeError from string message");
+        });
+    },
+
     after: browser => {
         browser.end();
     }
