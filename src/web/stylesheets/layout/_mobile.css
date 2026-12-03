@@ -10,6 +10,7 @@
 /* Defined on :root so that postcss-css-variables can resolve them at build time */
 :root {
     --banner-height: 44px;
+    --banner-top: env(safe-area-inset-top);
     --mobile-nav-height: 64px;
 }
 
@@ -29,6 +30,15 @@ body.mobile-layout {
 
 /* Page frame: clear of notches, the status bar and the home indicator */
 
+/* iOS 26+ Home Screen apps blur and dim a band under the status bar, and pages
+   can't turn it off. Keep the banner's links below it: blurring the plain banner
+   colour shows nothing.
+   ponytail: 32px comes from developer reports, not Apple docs; tune it here if
+   the links still sit in the blur on a device. */
+body.mobile-layout.ios-standalone {
+    --banner-top: calc(env(safe-area-inset-top) + 32px);
+}
+
 .mobile-layout #content-wrapper {
     left: env(safe-area-inset-left);
     right: env(safe-area-inset-right);
@@ -36,8 +46,8 @@ body.mobile-layout {
 }
 
 .mobile-layout #banner {
-    height: calc(var(--banner-height) + env(safe-area-inset-top));
-    padding-top: env(safe-area-inset-top);
+    height: calc(var(--banner-height) + var(--banner-top));
+    padding-top: var(--banner-top);
     line-height: var(--banner-height);
 }
 
@@ -53,7 +63,7 @@ body.mobile-layout {
 }
 
 .mobile-layout #workspace-wrapper {
-    top: calc(var(--banner-height) + env(safe-area-inset-top));
+    top: calc(var(--banner-height) + var(--banner-top));
     bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));
 }
 

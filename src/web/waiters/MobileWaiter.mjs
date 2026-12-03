@@ -76,6 +76,10 @@ class MobileWaiter {
             if (this.app.getRecipeConfig().length) this.show("output");
         });
 
+        // Installed on an iPhone's Home Screen: the banner has to clear the
+        // system's blur under the status bar (see _mobile.css)
+        document.body.classList.toggle("ios-standalone", navigator.standalone === true);
+
         this.query.addEventListener("change", () => {
             this.applyLayout();
             this.app.initialiseSplitter();
