@@ -205,6 +205,7 @@ class OperationsWaiter {
             .popover({trigger: "manual"})
             .on("mouseenter", function(e) {
                 if (e.buttons > 0 || self.manager.recipe.dragInProgress) return; // Mouse button held down - likely dragging an operation
+                if (self.manager.mobile.active) return; // Touch fakes a mouseenter on tap, and nothing would close the popover
                 const _this = this;
                 $(this).popover("show");
                 $(".popover").on("mouseleave", function () {
@@ -230,6 +231,8 @@ class OperationsWaiter {
      * @param {event} e
      */
     operationDblclick(e) {
+        // On mobile each tap of a double tap has already added it (MobileWaiter)
+        if (this.manager.mobile.active) return;
         const li = e.target;
 
         this.manager.recipe.addOperation(li.textContent);
@@ -263,6 +266,9 @@ class OperationsWaiter {
         this.removeIntent = false;
 
         const editableList = Sortable.create(editFavouritesList, {
+            // Touch drags start on a long press, so that swiping scrolls the list
+            delay: 300,
+            delayOnTouchOnly: true,
             filter: ".remove-icon",
             onFilter: function (evt) {
                 const el = editableList.closest(evt.item);

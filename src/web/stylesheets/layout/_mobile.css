@@ -1,0 +1,300 @@
+/**
+ * Single-pane layout for phones and other narrow screens.
+ * MobileWaiter puts .mobile-layout on <body> when the desktop columns no longer
+ * fit, and data-mobile-pane names the pane on show.
+ *
+ * @author Kondred
+ * @license Apache-2.0
+ */
+
+/* Defined on :root so that postcss-css-variables can resolve them at build time */
+:root {
+    --banner-height: 44px;
+    --mobile-nav-height: 64px;
+}
+
+#mobile-nav,
+.recip-icons .remove-op {
+    display: none;
+}
+
+body.mobile-layout {
+    --title-height: 56px;
+    --title-size: 20px;
+    --primary-font-size: 16px;
+    --primary-line-height: 24px;
+    /* 16px keeps iOS from zooming in when a field or editor gets focus */
+    --fixed-width-font-size: 16px;
+}
+
+/* Page frame: clear of notches, the status bar and the home indicator */
+
+.mobile-layout #content-wrapper {
+    left: env(safe-area-inset-left);
+    right: env(safe-area-inset-right);
+    width: auto;
+}
+
+.mobile-layout #banner {
+    height: calc(var(--banner-height) + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
+    line-height: var(--banner-height);
+}
+
+/* Downloading a zip and the build notice don't belong on a phone */
+.mobile-layout #banner > .col:first-child,
+.mobile-layout #notice-wrapper {
+    display: none;
+}
+
+.mobile-layout #banner a {
+    display: inline-block;
+    padding: 0 12px;
+}
+
+.mobile-layout #workspace-wrapper {
+    top: calc(var(--banner-height) + env(safe-area-inset-top));
+    bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));
+}
+
+/* One pane at a time */
+
+.mobile-layout #operations,
+.mobile-layout #recipe,
+.mobile-layout #IO,
+.mobile-layout #input,
+.mobile-layout #output {
+    display: none;
+    float: none;
+    width: 100%;
+    height: 100%;
+}
+
+.mobile-layout[data-mobile-pane="operations"] #operations,
+.mobile-layout[data-mobile-pane="recipe"] #recipe,
+.mobile-layout[data-mobile-pane="input"] #IO,
+.mobile-layout[data-mobile-pane="input"] #input,
+.mobile-layout[data-mobile-pane="output"] #IO,
+.mobile-layout[data-mobile-pane="output"] #output {
+    display: block;
+}
+
+/* Pull-to-refresh would reload the page from inside a list */
+.mobile-layout #operations,
+.mobile-layout #rec-list {
+    overscroll-behavior: contain;
+}
+
+/* Resizing panes and maximising the output mean nothing with one pane on screen */
+.mobile-layout #reset-layout,
+.mobile-layout #maximise-output {
+    display: none;
+}
+
+/* Touch has no hover: a tap would leave the tooltip stuck on screen.
+   The buttons keep their aria-labels. */
+.mobile-layout .tooltip {
+    display: none !important;
+}
+
+.mobile-layout .pane-controls {
+    top: 6px;
+}
+
+.mobile-layout .pane-controls .btn {
+    width: 44px;
+    height: 44px;
+}
+
+/* Editor status bars: the encoding and line-ending pickers are buttons too */
+
+.mobile-layout .cm-status-bar {
+    min-height: 40px;
+    font-size: 12px;
+}
+
+.mobile-layout .cm-status-bar i {
+    font-size: 18px;
+}
+
+.mobile-layout .cm-status-bar-select-btn {
+    min-height: 40px;
+    padding: 0 8px;
+}
+
+.mobile-layout .cm-status-bar-select-content {
+    bottom: 100%;
+}
+
+.mobile-layout .cm-status-bar-select-content a {
+    padding: 10px 12px;
+}
+
+/* Operations: keep the search box in reach while the list scrolls */
+
+.mobile-layout #operations > .title,
+.mobile-layout #search {
+    position: sticky;
+    z-index: 2;
+}
+
+.mobile-layout #operations > .title {
+    top: 0;
+}
+
+.mobile-layout #search {
+    top: var(--title-height);
+    height: 48px;
+    background-color: var(--primary-background-colour);
+}
+
+.mobile-layout .op-list .operation {
+    padding: 12px 16px;
+}
+
+/* Recipe: icon targets big enough for a finger, plus a remove button since
+   dragging an operation out of the list isn't practical on a phone */
+
+.mobile-layout #rec-list .operation {
+    padding: 14px 16px;
+}
+
+.mobile-layout #rec-list .op-title {
+    padding-right: 176px;
+    line-height: 20px;
+}
+
+.mobile-layout .recip-icons {
+    top: 2px;
+    right: 4px;
+    height: auto;
+}
+
+.mobile-layout .recip-icons i,
+.mobile-layout .recip-icons .remove-op {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    font-size: 22px;
+    line-height: 44px;
+    text-align: center;
+}
+
+.mobile-layout .recip-icons .remove-op {
+    display: block;
+    float: right;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--title-colour);
+    cursor: pointer;
+}
+
+.mobile-layout .recip-icons .remove-op i {
+    float: none;
+}
+
+/* Tab bar */
+
+.mobile-layout #mobile-nav {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    display: flex;
+    height: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--primary-border-colour);
+    background-color: var(--secondary-background-colour);
+}
+
+#mobile-nav button {
+    position: relative;
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--title-colour);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#mobile-nav button i {
+    width: 56px;
+    height: 32px;
+    border-radius: 16px;
+    line-height: 32px;
+    text-align: center;
+    transition: background-color 150ms ease-out;
+}
+
+#mobile-nav button:active i {
+    background-color: color-mix(in srgb, var(--title-colour) 10%, transparent);
+}
+
+#mobile-nav button[aria-selected="true"] {
+    font-weight: bold;
+}
+
+#mobile-nav button[aria-selected="true"] i {
+    color: var(--input-highlight-colour);
+    background-color: color-mix(in srgb, var(--input-highlight-colour) 16%, transparent);
+}
+
+#mobile-nav button:focus {
+    outline: none;
+}
+
+#mobile-nav button:focus-visible i {
+    outline: 2px solid var(--input-highlight-colour);
+    outline-offset: 2px;
+}
+
+#mobile-recipe-count {
+    position: absolute;
+    top: 6px;
+    left: calc(50% + 10px);
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background-color: var(--input-highlight-colour);
+    color: var(--primary-background-colour);
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 18px;
+    text-align: center;
+}
+
+#mobile-recipe-count[hidden] {
+    display: none;
+}
+
+/* Phones in landscape: every pixel of height counts, so the tab bar goes flat */
+@media (max-height: 500px) {
+    body.mobile-layout {
+        --mobile-nav-height: 48px;
+    }
+
+    #mobile-nav button {
+        flex-direction: row;
+        gap: 2px;
+    }
+
+    #mobile-nav button i {
+        width: 48px;
+    }
+
+    #mobile-recipe-count {
+        position: static;
+        margin-left: 4px;
+    }
+}

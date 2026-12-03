@@ -18,6 +18,7 @@ import BindingsWaiter from "./waiters/BindingsWaiter.mjs";
 import BackgroundWorkerWaiter from "./waiters/BackgroundWorkerWaiter.mjs";
 import TabWaiter from "./waiters/TabWaiter.mjs";
 import TimingWaiter from "./waiters/TimingWaiter.mjs";
+import MobileWaiter from "./waiters/MobileWaiter.mjs";
 
 
 /**
@@ -74,6 +75,7 @@ class Manager {
         this.seasonal    = new SeasonalWaiter(this.app, this);
         this.bindings    = new BindingsWaiter(this.app, this);
         this.background  = new BackgroundWorkerWaiter(this.app, this);
+        this.mobile      = new MobileWaiter(this.app, this);
 
         // Object to store dynamic handlers to fire on elements that may not exist yet
         this.dynamicHandlers = {};
@@ -90,6 +92,7 @@ class Manager {
         this.input.addInput(true);
         this.worker.setupChefWorker();
         this.recipe.initialiseOperationDragNDrop();
+        this.mobile.setup();
         this.controls.initComponents();
         this.controls.autoBakeChange();
         this.bindings.updateKeybList();

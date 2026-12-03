@@ -44,7 +44,9 @@ class RecipeWaiter {
             group: "recipe",
             sort: true,
             animation: 0,
-            delay: 0,
+            // Touch drags start on a long press, so that swiping scrolls the list
+            delay: 300,
+            delayOnTouchOnly: true,
             filter: ".arg",
             preventOnFilter: false,
             setData: function(dataTransfer, dragEl) {
@@ -104,6 +106,8 @@ class RecipeWaiter {
                 put: false,
             },
             sort: false,
+            delay: 300,
+            delayOnTouchOnly: true,
             setData: function(dataTransfer, dragEl) {
                 dataTransfer.setData("Text", dragEl.textContent);
             },

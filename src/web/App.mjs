@@ -321,6 +321,12 @@ class App {
         if (this.columnSplitter) this.columnSplitter.destroy();
         if (this.ioSplitter) this.ioSplitter.destroy();
 
+        // The single-pane mobile layout shows one pane at a time, so there is nothing to split
+        if (this.manager.mobile.active) {
+            this.columnSplitter = this.ioSplitter = null;
+            return;
+        }
+
         this.columnSplitter = Split(["#operations", "#recipe", "#IO"], {
             sizes: [20, 30, 50],
             minSize: minimise ? [0, 0, 0] : [240, 310, 450],
@@ -632,6 +638,7 @@ class App {
      * Resets the splitter positions to default.
      */
     resetLayout() {
+        if (!this.columnSplitter) return; // Mobile layout
         this.columnSplitter.setSizes([20, 30, 50]);
         this.ioSplitter.setSizes([50, 50]);
         this.adjustComponentSizes();

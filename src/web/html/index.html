@@ -23,6 +23,7 @@
 <html lang="en" class="classic">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <title>CyberChef</title>
 
         <meta name="copyright" content="Crown Copyright 2016-<%= htmlWebpackPlugin.options.compileYear %>" />
@@ -344,6 +345,12 @@
                     </div>
                 </div>
             </div>
+            <nav id="mobile-nav" role="tablist" aria-label="Panes">
+                <button type="button" role="tab" data-pane="operations" aria-controls="operations"><i class="material-icons" aria-hidden="true">format_list_bulleted</i>Operations</button>
+                <button type="button" role="tab" data-pane="recipe" aria-controls="recipe"><i class="material-icons" aria-hidden="true">receipt_long</i>Recipe<span id="mobile-recipe-count" hidden>0</span></button>
+                <button type="button" role="tab" data-pane="input" aria-controls="input"><i class="material-icons" aria-hidden="true">input</i>Input</button>
+                <button type="button" role="tab" data-pane="output" aria-controls="output"><i class="material-icons" aria-hidden="true">output</i>Output</button>
+            </nav>
         </div>
 
         <div class="modal fade" id="save-modal" tabindex="-1" role="dialog">
