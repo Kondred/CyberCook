@@ -68,3 +68,12 @@ window.CanvasComponents = CanvasComponents;
 
 document.addEventListener("DOMContentLoaded", main, false);
 
+// Offline support. sw.js only exists in production builds, and is registered
+// after load so precaching doesn't compete with the app for bandwidth.
+if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js")
+            .catch(err => log.debug("Service worker not registered:", err));
+    });
+}
+

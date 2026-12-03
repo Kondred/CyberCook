@@ -170,9 +170,41 @@ module.exports = function (grunt) {
                         openAnalyzer: false,
                         excludeAssets: /.*Worker.js/
                     }),
+                    serviceWorkerPlugin,
                 ]
             };
         };
+
+
+    /**
+     * Webpack plugin that emits sw.js: src/web/sw.js prefixed with the list of
+     * build files to precache and a cache name derived from their contents.
+     *
+     * @param {webpack.Compiler} compiler
+     */
+    function serviceWorkerPlugin(compiler) {
+        compiler.hooks.thisCompilation.tap("ServiceWorker", compilation => {
+            compilation.hooks.processAssets.tap({
+                name: "ServiceWorker",
+                // After HtmlWebpackPlugin emits index.html, before .gz/.br copies exist
+                stage: webpack.Compilation.PROCESS_ASSETS_STAGE_SUMMARIZE
+            }, assets => {
+                // OCR language data and engine (~15 MB) are left to the network
+                const files = Object.keys(assets)
+                    .filter(f => !f.endsWith(".LICENSE.txt") && !f.startsWith("assets/tesseract/"))
+                    .sort();
+                // ponytail: one cache per build, so each release re-downloads every file;
+                // switch to Workbox InjectManifest if update size on mobile becomes a problem
+                const hash = crypto.createHash("sha256");
+                files.forEach(f => hash.update(f).update(assets[f].buffer()));
+                const source = `const ASSETS = ${JSON.stringify(files)};\n` +
+                    `const CACHE = "cybercook-${hash.digest("hex").slice(0, 16)}";\n\n` +
+                    fs.readFileSync("src/web/sw.js", "utf8");
+                // minimized: keep Terser off it, it's tiny and easier to debug as written
+                compilation.emitAsset("sw.js", new webpack.sources.RawSource(source), { minimized: true });
+            });
+        });
+    }
 
 
     /**

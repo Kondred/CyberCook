@@ -99,6 +99,13 @@ module.exports = {
                     context: "node_modules/node-forge/dist",
                     from: "prime.worker.min.js",
                     to: "assets/forge/"
+                }, {
+                    context: "src/web/static/",
+                    from: "manifest.webmanifest"
+                }, {
+                    context: "src/web/static/images/",
+                    from: "cyberchef-{256x256,512x512}.png",
+                    to: "images/"
                 }
             ]
         }),

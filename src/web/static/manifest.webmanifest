@@ -1,0 +1,14 @@
+{
+    "name": "CyberCook",
+    "short_name": "CyberCook",
+    "description": "The Cyber Swiss Army Knife - a web app for encryption, encoding, compression and data analysis",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#fafafa",
+    "icons": [
+        { "src": "images/cyberchef-256x256.png", "sizes": "256x256", "type": "image/png" },
+        { "src": "images/cyberchef-512x512.png", "sizes": "512x512", "type": "image/png" }
+    ]
+}
