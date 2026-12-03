@@ -5,6 +5,40 @@
  * @license Apache-2.0
  */
 
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const qr = require("qr-image");
+
+/**
+ * Writes a QR code holding text to a temporary PNG.
+ *
+ * @param {string} text
+ * @returns {string} The PNG's path
+ */
+function qrImage(text) {
+    const file = path.join(os.tmpdir(), "cybercook-qr-test.png");
+    fs.writeFileSync(file, qr.imageSync(text, {type: "png"}));
+    return file;
+}
+
+/**
+ * Picks a photo in the QR button's file input, which is hidden and so has to be
+ * shown for the WebDriver to type into it.
+ *
+ * @param {Browser} browser - Nightwatch client
+ * @param {string} file - Path to the image
+ */
+function pickQRPhoto(browser, file) {
+    browser.execute(function () {
+        document.getElementById("qr-file").style.display = "block";
+    });
+    browser.setValue("#qr-file", file);
+    browser.execute(function () {
+        document.getElementById("qr-file").style.display = "none";
+    });
+}
+
 module.exports = {
     before: browser => {
         browser
@@ -77,6 +111,22 @@ module.exports = {
         });
     },
 
+    "A photo of a QR code becomes the input": browser => {
+        browser.click("#mobile-nav [data-pane=input]");
+        browser.expect.element("#btn-scan-qr").to.be.visible;
+        pickQRPhoto(browser, qrImage("CyberCook QR test"));
+
+        browser.expect.element("#input-text .cm-content").text.to.equal("CyberCook QR test").before(5000);
+        browser.assert.attributeEquals("body", "data-mobile-pane", "input");
+    },
+
+    "A photo without a QR code says so": browser => {
+        pickQRPhoto(browser, path.resolve(__dirname, "../samples/files/TowelDay.jpeg"));
+
+        browser.expect.element("#snackbar-container .snackbar-content").text.to.contain("No QR code found").before(5000);
+        browser.expect.element("#input-text .cm-content").text.to.equal("CyberCook QR test");
+    },
+
     "Wide screens get the columns back": browser => {
         browser
             .resizeWindow(1280, 800)
@@ -84,6 +134,7 @@ module.exports = {
 
         browser.expect.elements(".gutter").count.to.equal(3);
         browser.expect.element("#mobile-nav").to.not.be.visible;
+        browser.expect.element("#btn-scan-qr").to.not.be.visible;
         browser.expect.element("#operations").to.be.visible;
         browser.expect.element("#output").to.be.visible;
     },

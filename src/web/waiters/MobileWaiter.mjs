@@ -3,6 +3,8 @@
  * @license Apache-2.0
  */
 
+import { readQRCode } from "../utils/qrScan.mjs";
+
 // Below this width the desktop columns no longer fit: their minimum widths are
 // 240 + 310 + 450px plus two 4px gutters (see App.initialiseSplitter).
 const MOBILE_QUERY = "(max-width: 1007px)";
@@ -69,6 +71,11 @@ class MobileWaiter {
             });
         });
 
+        // Input from a QR code: the phone's photo picker offers the camera as well as saved images
+        const qrFile = document.getElementById("qr-file");
+        document.getElementById("btn-scan-qr").addEventListener("click", () => qrFile.click());
+        qrFile.addEventListener("change", this.qrFileChange.bind(this));
+
         window.addEventListener("statechange", this.updateRecipeCount.bind(this));
         document.addEventListener("apploaded", () => {
             this.updateRecipeCount();
@@ -128,6 +135,36 @@ class MobileWaiter {
         }
         badge.textContent = count;
         badge.hidden = count === 0;
+    }
+
+
+    /**
+     * Handler for a photo picked to read a QR code from.
+     * Puts the code's text in the active Input tab.
+     *
+     * @param {Event} e
+     */
+    async qrFileChange(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        let text;
+        try {
+            text = await readQRCode(file);
+        } catch (err) {
+            this.app.alert("Couldn't open that image.", 4000);
+            return;
+        } finally {
+            // Lets the same photo be picked again
+            e.target.value = "";
+        }
+
+        if (text === null) {
+            this.app.alert("No QR code found. Try a closer, sharper photo.", 4000);
+            return;
+        }
+        this.app.setInput(text);
+        this.show("input");
     }
 
 }

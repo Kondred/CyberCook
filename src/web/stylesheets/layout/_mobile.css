@@ -15,7 +15,8 @@
 }
 
 #mobile-nav,
-.recip-icons .remove-op {
+.recip-icons .remove-op,
+body:not(.mobile-layout) #btn-scan-qr {
     display: none;
 }
 
